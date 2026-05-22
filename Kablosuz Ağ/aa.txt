@@ -1,0 +1,47 @@
+Proje Künyesi
+Proje Adı: Kablosuz Sensör Ağlarında (WSN) Sybil Saldırısı ve RSSI Tabanlı Savunma Simülasyonu
+
+Temel Amacı: Ağa sızan kötü niyetli bir düğümün sahte kimlikler üreterek (spoofing) ağı manipüle etmesini simüle etmek ve sinyal gücü (RSSI) analiziyle bu sahte kimlikleri tespit edip izole eden bir savunma mekanizması geliştirmek.
+
+1. Ağ Mimarisi ve Topoloji
+Ağ hiyerarşik bir yapıda kurulacak ve üç farklı roldeki aktörden oluşacaktır:
+
+Normal Düğümler (Legitimate Nodes): Ağın etrafına dağılmış, periyodik olarak ortam verisi okuyan ve bu veriyi merkeze ileten standart sensör cihazları.
+
+Saldırgan Düğüm (Malicious Node): Kendi orijinal kimliğini gizleyerek sürekli farklı ve sahte MAC/Node ID'ler üreten ve merkeze sahte veriler pompalayan manipüle edilmiş cihaz.
+
+Merkez Düğüm (Sink / Base Station): Tüm ağ trafiğinin toplandığı ve kimlik doğrulama/savunma algoritmasının çalışacağı ana karar mercii.
+
+2. Geliştirme ve Simülasyon Ortamı
+İşletim Sistemi: Contiki OS
+
+Simülatör: Cooja
+
+Programlama Dili: C (Ağ paketlerini oluşturmak, modifiye etmek ve savunma algoritmasını yazmak için)
+
+Analiz: Wireshark (Simülasyonda akan trafiği yakalayıp sahte kimlikleri paket başlıklarında analiz etmek için)
+
+3. Algoritma ve Çalışma Akışı
+Sistem, vize sunumunda sırasıyla gösterilecek iki temel fazda çalışır:
+
+A. Sybil Saldırısı (Zafiyetin Simüle Edilmesi):
+
+Saldırgan düğüm aktif hale gelir.
+
+Ağ katmanında rastgele bir sahte Node ID üretir.
+
+Bu ID'yi paket başlığına yerleştirip (header manipulation) merkeze gönderir.
+
+Çok kısa aralıklarla sürekli yeni ID'ler üreterek, ağda onlarca farklı sahte düğüm varmış gibi trafiği manipüle eder.
+
+B. RSSI Tabanlı Savunma (Kalkanın Devreye Girmesi):
+
+Merkez düğüm (Sink) ağdaki paketleri kabul eder.
+
+Paketin içindeki Gönderici ID'sini okur ve fiziksel katmandan okunan RSSI (Sinyal Gücü) değerini kaydeder.
+
+Merkez düğüm, gelen bu verileri belleğindeki bir "Komşu Tablosunda" tutar.
+
+Eğer peş peşe gelen farklı ID'lere sahip paketlerin RSSI değerleri milimetrik olarak aynıysa, sistem bu kimliklerin ağın farklı yerlerinden değil, tek bir fiziksel cihazdan (saldırgan) geldiğini tespit eder.
+
+Tespit edilen sahte ID'ler Kara Liste'ye (Blacklist) alınır ve bu kimliklerden gelen paketler ağ katmanında anında düşürülür (Drop).
