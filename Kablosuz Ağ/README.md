@@ -99,7 +99,7 @@ python main.py
 | IDs blacklisted / Kara listedeki ID | 122 |
 | Detection rate / Tespit oranı | %100 |
 | False positives / Yanlış pozitif | 0 |
-| Blocked replay packets / Engellenen replay paketi | ~49 |
+| Blocked replay packets / Engellenen replay paketi | 97 |
 
 ---
 
